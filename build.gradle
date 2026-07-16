@@ -2,7 +2,8 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    // NeoForge UserDev plugin for Minecraft 1.21.1
+    id 'net.neoforged.gradle.userdev' version '7.0.44'
     id 'org.spongepowered.mixin' version '0.7.+'
 }
 
@@ -68,14 +69,21 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
 
+    // NeoForge releases repository
+    maven { url "https://maven.neoforged.net/releases" }
+    // Keep Curse Maven for resolving curse.maven: artifacts used by the project
     maven {
         url "https://cursemaven.com"
         content {
-            includeGroup "curse.maven"}
-}}
+            includeGroup "curse.maven"
+        }
+    }
+    mavenCentral()
+}
 dependencies {
 
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // NeoForge runtime/artifact for Minecraft 1.21.1 (set neoforge_version in gradle.properties)
+    implementation "net.neoforged:neoforge:${neoforge_version}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
     implementation fg.deobf("curse.maven:embeddium-908741:5681725")
@@ -173,4 +181,3 @@ tasks.register("runRenderDoc", Exec.class) {
             "org.gradle.wrapper.GradleWrapperMain",
             "runClient"
 }
-
